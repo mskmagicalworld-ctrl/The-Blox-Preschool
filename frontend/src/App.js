@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Lenis from "lenis";
-import { ArrowUpRight, ChevronDown, Clock3, MapPin, Phone, Star, Facebook, Instagram, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ChevronDown, Clock3, MapPin, Phone, Star, Facebook, Instagram, MessageCircle } from "lucide-react";
 import "@/App.css";
 import { announcementBar, brand, branches, contact, events, faqs, features, googleFormUrl, hero, navigation, programmes, reviews } from "@/data/siteData";
 
@@ -21,7 +21,16 @@ function Logo({ inverse = false }) {
 function SectionHeading({ kicker, title, light = false }) { return <motion.div className={`section-heading ${light ? "heading-light" : ""}`} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}><span className="kicker">{kicker}</span><h2>{title}</h2></motion.div>; }
 
 function App() {
-  const [openFaq, setOpenFaq] = useState(0); const [menuOpen, setMenuOpen] = useState(false); const heroRef = useRef(null);
+  const [openFaq, setOpenFaq] = useState(0); const [menuOpen, setMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+useEffect(() => {
+  const onScroll = () => setShowTop(window.scrollY > 500);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  return () => window.removeEventListener("scroll", onScroll);
+}, []);
+  const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] }); const heroY = useTransform(scrollYProgress, [0, 1], [0, 100]);
   useEffect(() => { const lenis = new Lenis({ duration: 1.15, smoothWheel: true }); let frame; const raf = (time) => { lenis.raf(time); frame = requestAnimationFrame(raf); }; frame = requestAnimationFrame(raf); return () => { cancelAnimationFrame(frame); lenis.destroy(); }; }, []);
   return <div className="site-shell" id="top">
@@ -121,6 +130,17 @@ function App() {
 </footer>
 
     <button className="edge-enquire" onClick={openForm} data-testid="floating-enquire-button">Enquire now <ArrowUpRight size={16} /></button><a className="float-call" href={`tel:${contact.call}`} data-testid="floating-call-button"><Phone size={18} /></a><a className="float-whatsapp" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" data-testid="floating-whatsapp-button"><MessageCircle size={20} /></a>
+    {showTop && (
+  <button
+    type="button"
+    className="float-top"
+    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    aria-label="Back to top"
+    data-testid="floating-top-button"
+  >
+    <ArrowUp size={18} />
+  </button>
+)}
   </div>;
 }
 export default App;
