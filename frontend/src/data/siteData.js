@@ -31,15 +31,15 @@ export const hero = {
 };
 
 export const programmes = [
-  { title: "Toddler", age: "2 - 3 years", description: "Gentle rhythms, sensory play and a warm second home for the very little ones.", image: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 12,500" }, { label: "Registration", value: "₹ 7,500" }] },
-  { title: "Pre-Nursery", age: "3 — 4 years", description: "A thoughtful first school experience built around stories, making, movement and friendships.", image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 10,500" }, { label: "Registration", value: "₹ 7,500" }] },
-  { title: "Nursery", age: "4 — 6 years", description: "Growing curiosity, voice and everyday independence to step smoothly into primary years.", image: "https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 8,500" }, { label: "Late pick-up", value: "₹ 250 / hour" }] },
+  { title: "Play Group", age: "2 - 3 years", description: "Gentle rhythms, sensory play and a warm second home for the very little ones.", image: "/playway.png?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 12,500" }, { label: "Registration", value: "₹ 7,500" }] },
+  { title: "Pre-Nursery", age: "3 — 4 years", description: "A thoughtful first school experience built around stories, making, movement and friendships.", image: "/nursery.png?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 10,500" }, { label: "Registration", value: "₹ 7,500" }] },
+  { title: "Nursery", age: "4 — 6 years", description: "Growing curiosity, voice and everyday independence to step smoothly into primary years.", image: "/nursery-main.png?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 8,500" }, { label: "Late pick-up", value: "₹ 250 / hour" }] },
 ];
 
 export const features = [
-  { number: "01", title: "Wonder-led learning", text: "We follow the question, not just the worksheet.", image: "https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=1000&q=85" },
-  { number: "02", title: "Room to be little", text: "Soft corners, open-ended materials and time to do things slowly.", image: "https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=1000&q=85" },
-  { number: "03", title: "Grown with care", text: "A close-knit team that knows each child by their tiny tells.", image: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1000&q=85" },
+  { number: "01", title: "Wonder-led learning", text: "We follow the question, not just the worksheet.", image: "/act-sand.png?auto=format&fit=crop&w=1000&q=85" },
+  { number: "02", title: "Room to be little", text: "Soft corners, open-ended materials and time to do things slowly.", image: "/act-numbers.png?auto=format&fit=crop&w=1000&q=85" },
+  { number: "03", title: "Grown with care", text: "A close-knit team that knows each child by their tiny tells.", image: "/act-lead.png?auto=format&fit=crop&w=1000&q=85" },
 ];
 
 export const events = [{ date: "18", month: "MAY", title: "Saturday at The Blox", text: "Come make, move and meet the people behind our little world. Families welcome.", image: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1200&q=85" }];
