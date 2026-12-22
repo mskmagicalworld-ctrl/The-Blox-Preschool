@@ -68,7 +68,58 @@ function App() {
       <section className="branches section-pad" id="branches" data-testid="branches-section"><div className="section-topline"><SectionHeading kicker="04 — Come say hello" title={<>Three doors.<br /><em>One feeling.</em></>} /><p className="section-note">Find your nearest little corner of The Blox in Panipat.</p></div><div className="branch-grid">{branches.map((branch, index) => <motion.article className="branch-card" key={branch.name} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: index * .1 }}><div className="branch-top"><span>0{index + 1}</span><div className="rating"><Star size={14} fill="currentColor" /> {branch.rating} <small>({branch.reviews})</small></div></div><h3>{branch.name}</h3><div className="branch-detail"><MapPin size={15} /><span>{branch.address}</span></div><div className="branch-detail"><Clock3 size={15} /><span>{branch.hours}</span></div><div className="branch-actions"><a href={`tel:${branch.phone.replaceAll(" ", "")}`} className="phone-link" data-testid={`branch-phone-${index}`}><Phone size={15} /> {branch.phone}</a><a href={branch.mapUrl} target="_blank" rel="noreferrer" className="map-link" data-testid={`branch-map-${index}`}>Map <ArrowUpRight size={15} /></a></div><button className="outline-button" onClick={openForm} data-testid={`branch-tour-${index}`}>Enquire / book tour <ArrowUpRight size={16} /></button></motion.article>)}</div></section>
       <section className="voices section-pad pale" data-testid="voices-section"><SectionHeading kicker="05 — Kind words" title={<>The village<br /><em>speaks.</em></>} /><div className="reviews-grid">{reviews.map((review, index) => <motion.blockquote key={review.name} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: index * .1 }}><div className="stars">★★★★★</div><p>“{review.quote}”</p><footer><strong>{review.name}</strong><span>{review.role}</span></footer></motion.blockquote>)}</div><div className="faq-wrap"><div><span className="kicker">Questions, answered</span><h3>Wondering<br /><em>about something?</em></h3></div><div className="faq-list">{faqs.map((faq, index) => <div className={`faq-item ${openFaq === index ? "faq-open" : ""}`} key={faq.question}><button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} data-testid={`faq-question-${index}`}><span>0{index + 1}</span>{faq.question}<ChevronDown size={18} /></button>{openFaq === index && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} data-testid={`faq-answer-${index}`}>{faq.answer}</motion.p>}</div>)}</div></div></section>
     </main>
-    <footer className="footer"><div className="footer-top"><Logo inverse /><div className="footer-cta"><span>Ready when you are.</span><button onClick={openForm} data-testid="footer-tour-button">Book a free tour <ArrowUpRight /></button></div></div><div className="footer-bottom"><span>© 2025 The Blox Preschool</span><span>Made for little worlds ✳</span><a href="https://www.instagram.com" target="_blank" rel="noreferrer" data-testid="instagram-link"><Instagram size={17} /> Instagram</a></div></footer>
+    <footer className="footer">
+  <div className="footer-top">
+    <Logo inverse />
+    <div className="footer-cta">
+      <span>Ready when you are.</span>
+      <button onClick={openForm} data-testid="footer-tour-button">
+        Book a free tour <ArrowUpRight />
+      </button>
+    </div>
+  </div>
+
+  <div className="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div className="flex flex-col items-center sm:items-start gap-1">
+      <span>© 2026 The Blox Preschool</span>
+      <span className="text-[11px] opacity-70">
+        Developed by{" "}
+        <a
+          href="https://www.linkedin.com/in/meghaa-salluja-33228118/"
+          target="_blank"
+          rel="noreferrer"
+          className="underline hover:opacity-100 transition-opacity"
+        >
+          MSK
+        </a>
+      </span>
+    </div>
+
+    <span>Made for little worlds ✳</span>
+
+    <div className="flex items-center gap-4">
+      <a
+        href={contact.instagram}
+        target="_blank"
+        rel="noreferrer"
+        data-testid="instagram-link"
+        className="flex items-center gap-1.5 hover:opacity-80 transition-opacity"
+      >
+        <Instagram size={17} /> Instagram
+      </a>
+      <a
+        href={contact.facebook}
+        target="_blank"
+        rel="noreferrer"
+        data-testid="facebook-link"
+        className="flex items-center gap-1.5 hover:opacity-80 transition-opacity"
+      >
+        <Facebook size={17} /> Facebook
+      </a>
+    </div>
+  </div>
+</footer>
+
     <button className="edge-enquire" onClick={openForm} data-testid="floating-enquire-button">Enquire now <ArrowUpRight size={16} /></button><a className="float-call" href={`tel:${contact.call}`} data-testid="floating-call-button"><Phone size={18} /></a><a className="float-whatsapp" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" data-testid="floating-whatsapp-button"><MessageCircle size={20} /></a>
   </div>;
 }
