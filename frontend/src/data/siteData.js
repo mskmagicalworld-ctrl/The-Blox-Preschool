@@ -63,4 +63,4 @@ export const faqs = [
   { question: "Do you provide meals?", answer: "We offer nourishing, vegetarian meals and snacks. We are happy to discuss allergies and family preferences during your visit." },
 ];
 
-export const contact = { whatsapp: "919253645099", call: "+919253645099" };
+export const contact = { whatsapp: "919253645099", call: "+919253645099", instagram: "https://www.instagram.com/theblox_preschool/",  facebook: "https://www.facebook.com/bloxpreschool/", };
