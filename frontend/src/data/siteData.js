@@ -26,7 +26,7 @@ export const hero = {
   title: "Big wonder.\nSmall beginnings.",
   description: "The Blox is a joyful, considered place for little people to feel seen, get curious and grow into themselves.",
   highlights: ["Play-led days", "Small, caring groups", "A world to explore"],
-  image: "/hero-banner.jpg",
+  image: "/blox-prin-banner.png",
   imageAlt: "Children exploring a bright preschool classroom",
 };
 
