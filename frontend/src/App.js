@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Lenis from "lenis";
-import { ArrowUpRight, ChevronDown, Clock3, MapPin, Phone, Star, Instagram, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock3, MapPin, Phone, Star, Facebook, Instagram, MessageCircle } from "lucide-react";
 import "@/App.css";
 import { announcementBar, brand, branches, contact, events, faqs, features, googleFormUrl, hero, navigation, programmes, reviews } from "@/data/siteData";
 
@@ -25,7 +25,49 @@ function App() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] }); const heroY = useTransform(scrollYProgress, [0, 1], [0, 100]);
   useEffect(() => { const lenis = new Lenis({ duration: 1.15, smoothWheel: true }); let frame; const raf = (time) => { lenis.raf(time); frame = requestAnimationFrame(raf); }; frame = requestAnimationFrame(raf); return () => { cancelAnimationFrame(frame); lenis.destroy(); }; }, []);
   return <div className="site-shell" id="top">
-    {announcementBar.enabled && <div className="announcement" data-testid="announcement-bar"><span>{announcementBar.text}</span><span>✳</span><span>Free tours every Saturday</span></div>}
+    {announcementBar.enabled && (
+  <div
+    className="announcement"
+    data-testid="announcement-bar"
+    style={{ position: "relative" }}
+  >
+    <span>{announcementBar.text}</span>
+    <span>✳</span>
+    <span>Free tours every Saturday</span>
+
+    <div
+      style={{
+        position: "absolute",
+        right: "16px",
+        top: "50%",
+        transform: "translateY(-50%)",
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
+      }}
+    >
+      <a
+        href={contact.instagram}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Instagram"
+        style={{ color: "inherit", display: "flex", alignItems: "center" }}
+      >
+        <Instagram size={15} />
+      </a>
+      <a
+        href={contact.facebook}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Facebook"
+        style={{ color: "inherit", display: "flex", alignItems: "center" }}
+      >
+        <Facebook size={15} />
+      </a>
+    </div>
+  </div>
+)}
+
     <nav className="navbar" data-testid="main-navigation"><Logo /><div className={`nav-links ${menuOpen ? "nav-open" : ""}`}>{navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} data-testid={`nav-link-${item.label.toLowerCase().replaceAll(" ", "-")}`}>{item.label}</a>)}<button className="nav-cta" onClick={openForm} data-testid="nav-book-tour-button">Book a tour <ArrowUpRight size={16} /></button></div><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} data-testid="mobile-menu-button"><span /><span /></button></nav>
     <main>
       <section className="hero" ref={heroRef} data-testid="hero-section"><div className="hero-grain" /><div className="hero-inner"><motion.div className="hero-copy" initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } }, hidden: {} }}><motion.span className="eyebrow light-eyebrow" variants={reveal}>{hero.eyebrow}</motion.span><motion.h1 variants={reveal}>{hero.title.split("\n").map((line) => <span key={line}>{line}</span>)}</motion.h1><motion.p variants={reveal}>{hero.description}</motion.p><motion.div className="hero-highlights">{hero.highlights.map((item) => <motion.div key={item} variants={reveal} className="highlight"><span>↗</span>{item}</motion.div>)}</motion.div></motion.div><motion.div className="hero-visual" style={{ y: heroY }} initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: .3 }}><div className="hero-image-wrap"><img src={hero.image} alt={hero.imageAlt} data-testid="hero-image" /><div className="image-stamp">THE<br />BLOX<br /><span>✳</span></div></div><div className="hero-caption"><span>PLAY / MAKE / GROW</span><span>29.4° N · 76.9° E</span></div></motion.div></div><div className="hero-bottom"><span>Scroll to explore</span><span className="scroll-line" /><span>Est. 2017</span></div></section>
