@@ -7,7 +7,17 @@ import { announcementBar, brand, branches, contact, events, faqs, features, goog
 
 const reveal = { hidden: { opacity: 0, y: 34 }, visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } } };
 const openForm = () => window.open(googleFormUrl, "_blank", "noopener,noreferrer");
-function Logo({ inverse = false }) { return <a className={`logo ${inverse ? "logo-inverse" : ""}`} href="#top" data-testid="brand-logo"><span className="logo-mark">b</span><span>{brand.name}<small>{brand.descriptor}</small></span></a>; }
+function Logo({ inverse = false }) {
+  return (
+    <a className={`logo ${inverse ? "logo-inverse" : ""}`} href="#top" data-testid="brand-logo">
+      <img
+        src="/blox-logo-trans.png"
+        alt={`${brand.name} ${brand.descriptor}`}
+        style={{ height: inverse ? "54px" : "46px", width: "auto", objectFit: "contain", borderRadius: "8px" }}
+      />
+    </a>
+  );
+}
 function SectionHeading({ kicker, title, light = false }) { return <motion.div className={`section-heading ${light ? "heading-light" : ""}`} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}><span className="kicker">{kicker}</span><h2>{title}</h2></motion.div>; }
 
 function App() {
