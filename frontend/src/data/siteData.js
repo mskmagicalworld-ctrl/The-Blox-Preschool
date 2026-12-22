@@ -42,7 +42,7 @@ export const features = [
   { number: "03", title: "Grown with care", text: "A close-knit team that knows each child by their tiny tells.", image: "/act-lead.png?auto=format&fit=crop&w=1000&q=85" },
 ];
 
-export const events = [{ date: "16", month: "JAN", title: "Saturday at The Blox", text: "Come make, move and meet the people behind our little world. Families welcome.", image: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1200&q=85" }];
+export const events = [{ date: "16", month: "JAN", title: "Saturday at The Blox", text: "Come make, move and meet the people behind our little world. Families welcome.", image: "/team.png?auto=format&fit=crop&w=1200&q=85" }];
 
 export const branches = [
   { name: "HUDA Sec 13–17", address: "Ansal Gate, 453 Towards 1, Sector 13–17 Main Rd, near Mayor Office, Panipat", hours: "Mon–Sat: 9:00 AM–2:30 PM", phone: "+91 92536 45099", rating: "5.0", reviews: "9 reviews", mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Blox+Preschool+HUDA+Sector+13-17+Panipat" },
