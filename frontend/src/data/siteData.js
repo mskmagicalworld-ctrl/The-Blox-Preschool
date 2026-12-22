@@ -57,7 +57,7 @@ export const reviews = [
 ];
 
 export const faqs = [
-  { question: "What ages do you welcome?", answer: "Our programmes welcome little ones from 6 months through 8 years, with age-appropriate groups and rhythms." },
+  { question: "What ages do you welcome?", answer: "Our programmes welcome little ones from 2 years through 6 years, with age-appropriate groups and rhythms." },
   { question: "Can we visit before registering?", answer: "Absolutely. We love showing families around. Use the enquiry form to book a relaxed, no-pressure tour." },
   { question: "What does a typical day look like?", answer: "Every day blends free play, stories, making, outdoor time, meals and restful pauses — with plenty of room for children to follow their interests." },
   { question: "Do you provide meals?", answer: "We offer nourishing, vegetarian meals and snacks. We are happy to discuss allergies and family preferences during your visit." },
