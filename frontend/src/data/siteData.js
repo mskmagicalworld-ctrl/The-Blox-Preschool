@@ -31,9 +31,9 @@ export const hero = {
 };
 
 export const programmes = [
-  { title: "Infant / Toddler", age: "6 months — 2 years", description: "Gentle rhythms, sensory play and a warm second home for the very little ones.", image: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 12,500" }, { label: "Registration", value: "₹ 7,500" }] },
-  { title: "Pre-School", age: "2 — 5 years", description: "A thoughtful first school experience built around stories, making, movement and friendships.", image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 10,500" }, { label: "Registration", value: "₹ 7,500" }] },
-  { title: "Daycare", age: "6 months — 8 years", description: "A happy, unhurried place to land after school, with room for rest, play and discovery.", image: "https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 8,500" }, { label: "Late pick-up", value: "₹ 250 / hour" }] },
+  { title: "Toddler", age: "2 - 3 years", description: "Gentle rhythms, sensory play and a warm second home for the very little ones.", image: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 12,500" }, { label: "Registration", value: "₹ 7,500" }] },
+  { title: "Pre-Nursery", age: "3 — 4 years", description: "A thoughtful first school experience built around stories, making, movement and friendships.", image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 10,500" }, { label: "Registration", value: "₹ 7,500" }] },
+  { title: "Nursery", age: "4 — 6 years", description: "Growing curiosity, voice and everyday independence to step smoothly into primary years.", image: "https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=85", fees: [{ label: "Monthly programme", value: "₹ 8,500" }, { label: "Late pick-up", value: "₹ 250 / hour" }] },
 ];
 
 export const features = [
