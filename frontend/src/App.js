@@ -25,33 +25,24 @@ function App() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] }); const heroY = useTransform(scrollYProgress, [0, 1], [0, 100]);
   useEffect(() => { const lenis = new Lenis({ duration: 1.15, smoothWheel: true }); let frame; const raf = (time) => { lenis.raf(time); frame = requestAnimationFrame(raf); }; frame = requestAnimationFrame(raf); return () => { cancelAnimationFrame(frame); lenis.destroy(); }; }, []);
   return <div className="site-shell" id="top">
-    {announcementBar.enabled && (
+   {announcementBar.enabled && (
   <div
-    className="announcement"
+    className="announcement relative flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-4 py-2 text-center"
     data-testid="announcement-bar"
-    style={{ position: "relative" }}
   >
-    <span>{announcementBar.text}</span>
-    <span>✳</span>
-    <span>Free tours every Saturday</span>
+    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 sm:pr-16">
+      <span>{announcementBar.text}</span>
+      <span>✳</span>
+      <span>Free tours every Saturday</span>
+    </div>
 
-    <div
-      style={{
-        position: "absolute",
-        right: "16px",
-        top: "50%",
-        transform: "translateY(-50%)",
-        display: "flex",
-        alignItems: "center",
-        gap: "12px",
-      }}
-    >
+    <div className="flex items-center gap-3 sm:absolute sm:right-4 sm:top-1/2 sm:-translate-y-1/2">
       <a
         href={contact.instagram}
         target="_blank"
         rel="noreferrer"
         aria-label="Instagram"
-        style={{ color: "inherit", display: "flex", alignItems: "center" }}
+        className="text-inherit flex items-center hover:opacity-70 transition-opacity"
       >
         <Instagram size={15} />
       </a>
@@ -60,7 +51,7 @@ function App() {
         target="_blank"
         rel="noreferrer"
         aria-label="Facebook"
-        style={{ color: "inherit", display: "flex", alignItems: "center" }}
+        className="text-inherit flex items-center hover:opacity-70 transition-opacity"
       >
         <Facebook size={15} />
       </a>
